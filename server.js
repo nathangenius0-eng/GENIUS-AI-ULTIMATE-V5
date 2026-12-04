@@ -42,6 +42,8 @@ app.post('/api/chat', async (req, res) => {
     res.status(500).json({ error: 'Erreur serveur' });
   }
 });
-
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, aiConfigured: !!process.env.GEMINI_API_KEY });
+});
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => console.log('Serveur sur port ' + PORT));
